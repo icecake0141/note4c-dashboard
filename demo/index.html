@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>NOTE4C ｜ 操作デモ</title>
+<style>
+*{box-sizing:border-box}
+body{background:#eeeee6;color:#20221f;font:16px/1.6 sans-serif;margin:0}
+main{width:min(94%,500px);margin:5vh auto}
+header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+header{font-size:14px;letter-spacing:.1em}
+h1{font-size:24px}
+article{background:#20221f;padding:4%;border-radius:22px;box-shadow:0 6px #10110e}
+section{container-type:inline-size;background:#fffef8;aspect-ratio:4/3;text-align:center}
+#screen{font-size:5cqw;height:100%;display:flex;flex-direction:column;justify-content:center;line-height:1.35}
+.top{background:#20221f;color:#ffd547;padding:1cqw}
+.weather{flex:1;display:flex;justify-content:space-evenly;align-items:center}
+.sun{background:#c43822;border:3cqw solid #ffd547;width:23cqw;height:23cqw;border-radius:50%}
+strong{font-size:10cqw;display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);background:#ffd547;padding:2cqw;height:43%;align-items:center}
+.grid b{padding:3cqw 0}
+.active{background:#20221f;color:#ffd547;border-radius:4px}
+.row{justify-content:space-evenly;background:#ffd547;padding:4cqw 0}
+small{font-size:4cqw}
+nav{margin-top:4%}
+button{font:inherit;font-weight:bold;cursor:pointer;border:none;border-radius:9px;padding:12px 4px;background:#eeeee6;flex:1;color:#20221f}
+button:hover,button:focus-visible,button:nth-child(2){background:#ffd547}
+button:active{transform:translateY(2px)}
+#extra{background:#20221f;color:white;padding:8px 18px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);line-height:1.65}
+em{color:#b53625;font-style:normal}
+hr{width:88%;border:1px solid}
+footer{font-size:14px;color:#575951}
+</style>
+<main>
+<header><h1>NOTE4C</h1>操作デモ</header>
+<article>
+<section><div id="screen" aria-live="polite"></div></section>
+<nav><button>▲ 上</button><button>前面</button><button>▼ 下</button></nav>
+</article>
+<p id="hint"></p>
+<button id="extra" hidden>前面を長押し</button>
+<footer>表示はすべて架空の例です。再読み込みで最初に戻ります。</footer>
+</main>
+<script>
+const names=['天気','株式','金','為替','英単語','月間']
+const words=[
+ ['breeze','そよ風','I feel a cool breeze.','涼しい風を感じます。'],
+ ['seed','種','I planted a seed.','種をまきました。'],
+ ['bridge','橋','We crossed the bridge.','私たちは橋を渡りました。']
+]
+const screenBox=document.querySelector('#screen'), hint=document.querySelector('#hint')
+const extra=document.querySelector('#extra')
+let page='home', selected=0, period=0, word=0, month=0
+function render(){
+ let html, help='前面でホームに戻ります。'
+ const graph=page>=1 && page<=3
+ extra.hidden=!(graph || page==='menu')
+ if(page==='home'||page==='menu'){
+   html='<div class="top">今日　6 / 1（土）</div><div class="weather"><div class="sun"></div><div><strong>晴れ</strong>26° / 17°　10%</div></div>'
+   if(page==='home'){
+     html+='<div class="row"><div>株式<strong>1,240</strong></div><div>金<strong>980</strong></div></div><small style="background:#ffd547">SAMPLE　 •　 電池 80%</small>'
+     help='下でメニュー、上でカレンダー、前面で時計を開きます。'
+   }else{
+     html+='<div class="grid">'+names.map((n,i)=>'<b class="'+(i===selected?'active':'')+'">'+n+'</b>').join('')+'</div>'
+     help='上下で項目を選び、前面で決定します。長押しでホームに戻ります。'
+   }
+ }else if(page==='clock') html='6月1日（土）<strong style="font-size:24cqw">08:30</strong>'
+ else if(page===0) html='<strong>晴れ</strong>最高 26°　最低 17°<hr>朝　　　昼　　　夜<br>17°　　 26°　　 20°<br>10%　　 0%　　 10%'
+ else if(graph){
+   const points=Array.from({length:15},(_,i)=>[i*25,100-i*3+Math.round(29*Math.sin(i*(period+1)*.7+page))]).join(' ')
+   html=names[page]+'　'+['1週間','1か月','半年','1日'][period]+'<svg viewBox="0 0 370 165"><path d="M10 40H360M10 80H360M10 120H360" stroke="#ccc"/><polyline transform="translate(10 0)" points="'+points+'" stroke="#b53625" stroke-width="5" fill="none"/></svg><small>過去　　　　　　　　　　　現在</small>'
+   help='上下で種類、長押しで期間を変更します。'+help
+ }else if(page===4){
+   const [en,ja,line,translation]=words[word]
+   html='<strong>'+en+'</strong><em>名詞　'+ja+'</em><hr>'+line+'<br>'+translation+'<hr><small>▲ 前へ　▼ 次へ　　'+(word+1)+' / 3</small>'
+ }else{
+   const d=new Date(Date.UTC(2024,5+month,1))
+   const count=new Date(Date.UTC(2024,6+month,0)).getUTCDate()
+   html='<div class="top">'+d.getUTCFullYear()+'年 '+(d.getUTCMonth()+1)+'月</div><div class="days">'+[...'日月火水木金土',...Array(d.getUTCDay()).fill(''),...Array.from({length:count},(_,i)=>i+1)].map(v=>'<span>'+v+'</span>').join('')+'</div>'
+   help='上下で前月・翌月に移動します。'+help
+ }
+ screenBox.innerHTML=html
+ hint.textContent=help
+}
+function key(step,long=false){
+ if(page==='home'){
+   selected=period=month=word=0
+   page=step===1?'menu':step===-1?5:'clock'
+ }else if(page==='menu'){
+   if(long)page='home'
+   else if(step)selected=(selected+step+6)%6
+   else page=selected
+ }else if(long && page>=1 && page<=3) period=(period+1)%4
+ else if(!step)page='home'
+ else if(page===5)month+=step
+ else if(page===4)word=(word+step+3)%3
+ else if(page>=1 && page<=3)page=1+(page-1+step+3)%3
+ render()
+}
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>key(i-1))
+extra.onclick=()=>key(0,true)
+render()
+</script>
+</html>

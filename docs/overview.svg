@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 386" role="img" aria-labelledby="title">
+<title id="title">ホームから下ボタンでメニューを開き、英単語を選んで決定する例</title>
+<rect width="1080" height="386" rx="20" fill="#eeeee6"/>
+<g font-family="sans-serif" fill="#20221f">
+<g transform="translate(32 0)">
+<text y="43" font-size="21" font-weight="bold">01　ホーム</text>
+<rect y="66" width="308" height="236" rx="14"/>
+<rect x="10" y="76" width="288" height="216" rx="5" fill="#fffef8"/>
+<text x="154" y="345" text-anchor="middle" font-size="19">▼ でメニューへ</text>
+</g>
+<g transform="translate(386 0)">
+<text y="43" font-size="21" font-weight="bold">02　メニュー</text>
+<rect y="66" width="308" height="236" rx="14"/>
+<rect x="10" y="76" width="288" height="216" rx="5" fill="#fffef8"/>
+<text x="154" y="345" text-anchor="middle" font-size="19">▲ ▼ で選んで決定</text>
+</g>
+<g transform="translate(740 0)">
+<text y="43" font-size="21" font-weight="bold">03　英単語</text>
+<rect y="66" width="308" height="236" rx="14"/>
+<rect x="10" y="76" width="288" height="216" rx="5" fill="#fffef8"/>
+<text x="154" y="345" text-anchor="middle" font-size="19">▲ ▼ でカードをめくる</text>
+</g>
+<path d="M355 172l15 12-15 12M709 172l15 12-15 12" fill="none" stroke="#b53625" stroke-width="5"/>
+<g transform="translate(42 76)">
+<rect width="288" height="31" fill="#20221f"/>
+<text x="144" y="21" text-anchor="middle" fill="#ffd547" font-size="16">今日　6 / 1（土）</text>
+<circle cx="53" cy="78" r="33" fill="#ffcc25"/><circle cx="53" cy="78" r="24" fill="#c43822"/>
+<text x="107" y="76" font-size="32" font-weight="bold">晴れ</text>
+<text x="109" y="104" font-size="20">26° / 17°　10%</text>
+<rect y="122" width="288" height="94" fill="#ffd547"/>
+</g>
+<g transform="translate(396 76)">
+<rect width="288" height="31" fill="#20221f"/>
+<text x="144" y="21" text-anchor="middle" fill="#ffd547" font-size="16">今日　6 / 1（土）</text>
+<circle cx="53" cy="78" r="33" fill="#ffcc25"/><circle cx="53" cy="78" r="24" fill="#c43822"/>
+<text x="107" y="76" font-size="32" font-weight="bold">晴れ</text>
+<text x="109" y="104" font-size="20">26° / 17°　10%</text>
+<rect y="122" width="288" height="94" fill="#ffd547"/>
+</g>
+<g text-anchor="middle">
+<path d="M186 209v50" stroke="#20221f"/>
+<text x="114" y="226">株式</text><text x="258" y="226">金</text>
+<text x="114" y="255" font-size="24" font-weight="bold">1,240</text><text x="258" y="255" font-size="24" font-weight="bold">980</text>
+<text x="186" y="282" font-size="14">SAMPLE　 •　 電池 80%</text>
+<rect x="495" y="247" width="90" height="38" rx="5"/>
+<text x="444" y="228" font-size="18" fill="#20221f">天気</text>
+<text x="540" y="228" font-size="18" fill="#20221f">株式</text>
+<text x="636" y="228" font-size="18" fill="#20221f">金</text>
+<text x="444" y="272" font-size="18" fill="#20221f">為替</text>
+<text x="540" y="272" font-size="18" fill="#ffd547">英単語</text>
+<text x="636" y="272" font-size="18" fill="#20221f">月間</text>
+</g>
+<g transform="translate(770 0)">
+<text y="118" font-size="33" font-weight="bold">breeze</text>
+<text y="151" font-size="19" fill="#b53625">名詞　そよ風</text>
+<path d="M0 170h248M0 252h248" stroke="#20221f" stroke-width="2"/>
+<text y="201" font-size="18">I feel a cool breeze.</text>
+<text y="232" font-size="17">涼しい風を感じます。</text>
+<text y="277" font-size="14">▲ 前へ　▼ 次へ　　　1 / 3</text>
+</g></g></svg>
