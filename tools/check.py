@@ -7,6 +7,7 @@ def git(*args):
     return subprocess.check_output(["git", *args])
 
 allowed = {
+    "README.en.md", "docs/overview.en.svg",
     ".gitignore", ".gitattributes", "README.md", "demo/index.html",
     "docs/overview.svg", "tools/check.py", "tests/controller.c", "tests/dashboard.c",
     *("firmware/" + name for name in (
@@ -42,6 +43,8 @@ for item in git("ls-files", "--stage", "-z").split(b"\0"):
                 bad = True
         for url in re.findall(r'https?://[^\s)"<>]+', line):
             if (path, url) not in {
+                ("README.en.md", "https:" + "//wiki.zectrix.com/en/hardware/note4c/quick-start"),
+                ("docs/overview.en.svg", "http:" + "//www.w3.org/2000/svg"),
                 ("README.md", "https:" + "//wiki.zectrix.com/en/hardware/note4c/quick-start"),
                 ("docs/overview.svg", "http:" + "//www.w3.org/2000/svg"),
             }:

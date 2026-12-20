@@ -2,6 +2,8 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/README.en.md
+!/docs/overview.en.svg
 !/firmware/
 !/tests/
 !/tools/
