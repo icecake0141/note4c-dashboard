@@ -53,7 +53,9 @@ See the [official ZECTRIX development guide for PCB v1.0](https://wiki.zectrix.c
 - The [C code](firmware/) handles button input, navigation, scheduled page selection, display buffers and battery estimates. A long press takes 0.8 seconds. Clock and calendar views return automatically about a minute after the refresh completes.
 - The [study algorithm](firmware/study.c) avoids repeats within each round and keeps the last 100 selections for review.
 
-**Development status** — This snapshot cannot be flashed on its own. Device drivers, networking, dictionary data, fonts, display assets and flash images are excluded. Tests use stand-ins for dictionary and drawing functions.
+**Test build** · [Install and revert](SETUP.en.md) · [Wi-Fi, region and market selection](release-build/WEATHER.en.md)
+
+Build from source on Windows. The default version works offline. The weather version fetches forecasts and optionally adds three market series. Fast menu refresh and synthesized tones are optional. The repository contains source and synthetic examples only. Hardware validation and distribution rights review are pending.
 
 ## Run the tests
 

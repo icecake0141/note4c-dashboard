@@ -45,9 +45,13 @@ bool render_page(const catalog_t *c, const terminal_t *t, uint8_t *frame) {
     return true;
 }
 
+static enum period initial_period(enum page view){
+    return view>=EQUITY && view<=FX ? ONE_MONTH : WEEK;
+}
+
 bool render_sleep_page(const catalog_t *c,const terminal_t *t,uint8_t *frame){
     const controller_t *ui=&t->input;
-    if(t->manual || t->view!=t->base || t->period!=WEEK || ui->held || ui->raw_down ||
+    if(t->manual || t->view!=t->base || t->period!=initial_period(t->view) || ui->held || ui->raw_down ||
        ui->clock_requested || ui->calendar_requested ||
        (ui->pending!=RESTORE_PAGE && (ui->pending!=IDLE || ui->panel_clock)) ||
        !render_page(c,t,frame))return false;
@@ -108,7 +112,7 @@ void scheduled_view(terminal_t *t,const catalog_t *c,unsigned minute,
 }
 void restore_view(terminal_t *t) {
     t->menu=false;
-    t->period=WEEK;
+    t->period=initial_period(t->base);
     t->manual_until=0;
     t->view=t->base;
     t->word=t->saved_word;
@@ -116,7 +120,6 @@ void restore_view(terminal_t *t) {
 }
 void browse(terminal_t *t,const catalog_t *c,int direction) {
     if(direction!=1 && direction!=-1) return;
-    t->period=WEEK;
     if(t->view==WORD) {
         t->word=study_move(&t->study,c->words,direction);
         if(!t->manual) t->saved_word=t->word;
@@ -127,6 +130,7 @@ void browse(terminal_t *t,const catalog_t *c,int direction) {
     else if(t->view==FX && direction>0) t->view=WORD;
     else if(t->view==FORECAST && direction<0) t->view=WORD;
     else t->view=(enum page)(t->view+direction);
+    t->period=initial_period(t->view);
     if(t->view==WORD)t->word=study_move(&t->study,c->words,0);
 }
 
@@ -139,6 +143,7 @@ static void dashboard_key(terminal_t *t,const catalog_t *c,unsigned key,bool hel
         else{
             static const enum page targets[]={FORECAST,EQUITY,GOLD,FX,WORD,MONTH};
             t->view=targets[t->selection];
+            t->period=initial_period(t->view);
             t->menu=false;
             if(t->view==WORD)t->word=study_draw(&t->study,c->words,t->study.seed^(uint32_t)now);
             if(t->view==MONTH){t->manual=false;calendar_press(in,-1);}
@@ -153,6 +158,7 @@ static void dashboard_key(terminal_t *t,const catalog_t *c,unsigned key,bool hel
         }else if(t->view==WORD)t->word=study_move(&t->study,c->words,step);
         else if(t->view>=EQUITY && t->view<=FX)t->view=EQUITY+(t->view-EQUITY+step+3)%3;
     }else{
+        if(key==KEY_FRONT && held){t->keys.water_requested=true;return;}
         t->base=HOME;restore_view(t);
         if(key==KEY_FRONT)clock_toggle(in);
         else if(key==KEY_UP)calendar_press(in,-1);

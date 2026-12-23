@@ -26,7 +26,7 @@ int main(void){
     press(KEY_FRONT,100);
     assert(ui.view==EQUITY && !ui.menu);
     press(KEY_FRONT,800);
-    assert(ui.period==ONE_MONTH);
+    assert(ui.period==HALF_YEAR);
     press(KEY_UP,100);
     assert(ui.view==FX);
     press(KEY_FRONT,100);

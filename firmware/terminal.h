@@ -10,7 +10,7 @@ enum period { WEEK, ONE_MONTH, HALF_YEAR, ONE_DAY, PERIOD_COUNT };
 enum { KEY_FRONT=1, KEY_UP=2, KEY_DOWN=4, POLL_MS=10, FILTER_MS=40, HOLD_MS=800 };
 typedef struct {
     unsigned raw,stable;
-    bool armed,blocked;
+    bool armed,blocked,water_requested;
     int64_t changed,pressed;
 } keys_t;
 typedef struct {
@@ -50,6 +50,12 @@ const uint8_t *display_begin(display_t *d);
 void display_complete(display_t *d,bool success);
 // Monotonic milliseconds. A set bit means pressed. Returns true on a UI change.
 bool terminal_scan(terminal_t *t,const catalog_t *c,int64_t now,unsigned mask);
+
+// A scan event with no previous or current key is the manual view timeout.
+// Compose the sleeping footer on return instead of starting a second idle period.
+static inline int64_t dashboard_idle_deadline(int64_t now,unsigned last,unsigned mask,bool synced){
+    return (last || mask || synced) ? now+60000 : now;
+}
 
 bool open_catalog(catalog_t *catalog, const uint8_t *data, size_t length);
 bool render_page(const catalog_t *catalog, const terminal_t *t, uint8_t *frame);
